@@ -5,5 +5,7 @@
  */
 export const environment = {
   production: false,
-  apiBaseUrl: 'http://localhost:8080/api',
+  apiBaseUrl: window.location.hostname === 'localhost' 
+    ? 'http://localhost:8080/api' 
+    : `https://${window.location.hostname}:8080/api` // or your ngrok backend UR
 };

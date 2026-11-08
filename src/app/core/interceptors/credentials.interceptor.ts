@@ -23,10 +23,11 @@ import { environment } from '../../../environments/environment';
  * perfectly valid nomrally, but the browser rejects it under credentialed 
  * mode, surfacing as "No 'Access-Control-Allow-Origin' header is present"
  * even on a 200 response. So we scope credentials to our API base only and
- * leave everything else as an ordinary, un-credentialed request.
+ * leave everything else as ant ordinary, un-credentialed request.
  * 
  */
 export const credentialsInterceptor: HttpInterceptorFn = (req, next) => {
-  const isOwnApi = req.url.startsWith(environment.apiBaseUrl);
-  return isOwnApi ? next(req.clone({ withCredentials: true })) : next(req);
+  const isOwnApi = req.url.startsWith(environment.apiBaseUrl) || 
+                   req.url.includes('/api');
+  return  isOwnApi ? next(req.clone({ withCredentials: true })) : next(req);
 };

@@ -61,7 +61,7 @@ import { ScoutHistoryPanelComponent } from './scout-history-panel.component';
       position: absolute;
       top: 18px;
       right: 18px;
-      z-index: 4;
+      z-index: 1000;
       display: block;
     }
     .bubble {
