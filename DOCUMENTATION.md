@@ -52,7 +52,7 @@ the sync layer and auth store did.
 | State | `@ngrx/signals` 21 | signalStore; **no** classic ngrx/store |
 | Local DB | Dexie 4 (IndexedDB) | Behind the storage adapter |
 | Map | Leaflet 1.9 + OpenStreetMap | `leaflet.markercluster` for clusters |
-| Geocoding | Nominatim (OSM) | Behind a `GEOCODER` token seam |
+| Geocoding | Nominatim (OSM) | Behind a `GEOCODER` token seam; requests go through the backend proxy |
 | Icons | Tabler (`@iconify-json/tabler`) | `ti-*` classes |
 | Styling | Plain CSS + `--wf-*` tokens | 7 themes, no Tailwind/SCSS |
 | Tests | Vitest | Angular 21 default |

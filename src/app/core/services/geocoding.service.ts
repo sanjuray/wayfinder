@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 export interface GeocodeResult {
   /**
@@ -58,18 +59,22 @@ interface NominatimResponse {
 @Injectable({ providedIn: 'root' })
 export class GeocodingService {
   private http = inject(HttpClient);
-  private readonly base = 'https://nominatim.openstreetmap.org';
+  private readonly base = `${environment.apiBaseUrl}/geocoding`;
 
   async forward(query: string): Promise<GeocodeResult[]> {
-    const url = `${this.base}/search?q=${encodeURIComponent(query)}&format=json&addressdetails=1&limit=5`;
-    const resp = await firstValueFrom(this.http.get<NominatimResponse[]>(url));
+    const params = new HttpParams().set('q', query);
+    const resp = await firstValueFrom(
+      this.http.get<NominatimResponse[]>(`${this.base}/search`, { params })
+    );
     return resp.map((r) => this.adapt(r));
   }
 
   async reverse(lat: number, lng: number): Promise<GeocodeResult | undefined> {
-    const url = `${this.base}/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`;
+    const params = new HttpParams().set('lat', lat).set('lon', lng);
     try {
-      const r = await firstValueFrom(this.http.get<NominatimResponse>(url));
+      const r = await firstValueFrom(
+        this.http.get<NominatimResponse>(`${this.base}/reverse`, { params })
+      );
       return this.adapt(r);
     } catch {
       return undefined;
