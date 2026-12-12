@@ -17,7 +17,7 @@ import type { Place, Collection, Trip, Category, VibeTag, AppState, ScoutConvers
 export class LocalStorageAdapter implements StorageAdapter {
   // ---- Places ----
   async getPlaces(): Promise<Place[]> {
-    return db.places.filter((p) => !p.deletedAt).toArray();
+    return db.places.toArray();
   }
   async getPlace(id: string): Promise<Place | undefined> {
     const p = await db.places.get(id);
@@ -30,13 +30,14 @@ export class LocalStorageAdapter implements StorageAdapter {
   async deletePlace(id: string): Promise<void> {
     const existing = await db.places.get(id);
     if (existing) {
-      await db.places.put({ ...existing, deletedAt: new Date().toISOString() });
+      const now = new Date().toISOString();
+      await db.places.put({ ...existing, deletedAt: now, updatedAt: now });
     }
   }
 
   // ---- Collections ----
   async getCollections(): Promise<Collection[]> {
-    return db.collections.filter((c) => !c.deletedAt).toArray();
+    return db.collections.toArray();
   }
   async upsertCollection(c: Collection): Promise<void> {
     await db.collections.put(c);
@@ -44,7 +45,8 @@ export class LocalStorageAdapter implements StorageAdapter {
   async deleteCollection(id: string): Promise<void> {
     const existing = await db.collections.get(id);
     if (existing) {
-      await db.collections.put({ ...existing, deletedAt: new Date().toISOString() });
+      const now = new Date().toISOString();
+      await db.collections.put({ ...existing, deletedAt: now, updatedAt: now });
     }
   }
 

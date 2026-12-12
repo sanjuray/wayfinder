@@ -1560,7 +1560,7 @@ export class SettingsComponent implements OnInit, AfterViewInit, OnDestroy {
 
   protected async deleteCollection(id: string): Promise<void> {
     if (!confirm("Delete this collection? Places in it won't be deleted.")) return;
-    await this.collections.remove(id);
+    await this.collections.softDelete(id);
   }
 
   // ----- Storage / Backup -----

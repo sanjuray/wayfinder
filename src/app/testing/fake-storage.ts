@@ -16,7 +16,7 @@ export function fakeStorageAdapter(): StorageAdapter {
 
   return {
     // Places
-    getPlaces: async (): Promise<Place[]> => places.filter((p) => !p.deletedAt).map(p => ({ ...p })),
+    getPlaces: async (): Promise<Place[]> => places.map((p) => ({ ...p })),
     getPlace: async (id: string): Promise<Place | undefined> => {
       const p = places.find((x) => x.id === id && !x.deletedAt);
       return p ? { ...p } : undefined;
@@ -28,11 +28,15 @@ export function fakeStorageAdapter(): StorageAdapter {
     },
     deletePlace: async (id: string): Promise<void> => {
       const p = places.find((x) => x.id === id);
-      if (p) p.deletedAt = new Date().toISOString();
+      if (p) {
+        const now = new Date().toISOString();
+        p.deletedAt = now;
+        p.updatedAt = now;
+      }
     },
 
     // Collections
-    getCollections: async (): Promise<Collection[]> => collections.filter((c) => !c.deletedAt).map(c => ({ ...c })),
+    getCollections: async (): Promise<Collection[]> => collections.map((c) => ({ ...c })),
     upsertCollection: async (c: Collection): Promise<void> => {
       const i = collections.findIndex((x) => x.id === c.id);
       if (i >= 0) collections[i] = { ...c };
@@ -40,7 +44,11 @@ export function fakeStorageAdapter(): StorageAdapter {
     },
     deleteCollection: async (id: string): Promise<void> => {
       const c = collections.find((x) => x.id === id);
-      if (c) c.deletedAt = new Date().toISOString();
+      if (c) {
+        const now = new Date().toISOString();
+        c.deletedAt = now;
+        c.updatedAt = now;
+      }
     },
 
     // Trips

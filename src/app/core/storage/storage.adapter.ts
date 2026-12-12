@@ -37,13 +37,13 @@ export interface WayfinderEnvelope{
 }
 
 export interface StorageAdapter {
-  // Places
+  // These list methods include tombstones for sync; stores filter deleted
+  // records before exposing entities to the UI.
   getPlaces(): Promise<Place[]>;
   getPlace(id: string): Promise<Place | undefined>;
   upsertPlace(place: Place): Promise<void>;
   deletePlace(id: string): Promise<void>;
 
-  // Collections
   getCollections(): Promise<Collection[]>;
   upsertCollection(c: Collection): Promise<void>;
   deleteCollection(id: string): Promise<void>;
